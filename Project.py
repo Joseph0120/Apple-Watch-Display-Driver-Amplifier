@@ -1,5 +1,11 @@
 import numpy as np
 from pathlib import Path
+import sys
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+LUT_DIR = SCRIPT_DIR.parent / "MOS_Lookup_Code"
+if str(LUT_DIR) not in sys.path:
+    sys.path.insert(0, str(LUT_DIR))
 
 from look_up import importdata
 
@@ -20,9 +26,6 @@ PROJECT_SPECS = {
     "rows": 272,
     "cols": 340,
 }
-
-
-SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 def compute_project_specs(specs: dict | None = None) -> dict:
@@ -60,8 +63,8 @@ omega_u = _DERIVED["omega_u"]
 
 
 def main() -> None:
-    nch = importdata(str(SCRIPT_DIR / "nch_1v.mat"))
-    pch = importdata(str(SCRIPT_DIR / "pch_1v.mat"))
+    nch = importdata(str(LUT_DIR / "nch_1v.mat"))
+    pch = importdata(str(LUT_DIR / "pch_1v.mat"))
     specs = compute_project_specs()
 
     print("LUT Ranges:")
